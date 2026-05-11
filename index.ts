@@ -189,3 +189,25 @@ const chihuaua: Cane<string, number> = {
 };
 
 // 20) Crea un'interfaccia generica per una risposta API.
+
+export interface Comments {
+  postId: number;
+  id: number;
+  name: string;
+  email: string;
+  body: string;
+}
+
+const getPosts = async () => {
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/posts/1/comments",
+    );
+    if (response.ok) {
+      const comments: Comments = await response.json();
+      comments.id;
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};

@@ -76,5 +76,16 @@ const chihuaua = {
     età: 4,
     pelo: "lungo",
 };
+const getPosts = async () => {
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts/1/comments");
+        if (response.ok) {
+            const comments = await response.json();
+            comments.id;
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+};
 export {};
-// 20) Crea un'interfaccia generica per una risposta API.
